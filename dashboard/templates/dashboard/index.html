@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Approval{% endblock %}
+
+{% block content %}
+<div class="min-h-screen {{ ui.app }}">
+  <div class="flex h-screen overflow-hidden">
+    <aside class="hidden w-16 flex-col items-center border-r py-4 md:flex {{ ui.sidebar }}">
+      <button type="button" class="mb-4 rounded-xl p-2 text-slate-600">
+        <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <div class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-sky-400 via-cyan-300 to-indigo-400 text-xs font-bold text-white shadow">
+        BO
+      </div>
+    </aside>
+
+    <div class="flex min-w-0 flex-1">
+      <main class="flex min-w-0 flex-1 flex-col">
+        <header class="flex items-center justify-between border-b px-6 py-4 {{ ui.header }}">
+          <div class="flex items-center gap-8">
+            <div>
+              <div class="text-sm font-semibold {{ ui.title }}">Payment Approval</div>
+            </div>
+            <nav class="flex items-center gap-6 text-sm">
+              <button type="button" class="border-b-2 border-blue-600 pb-3 font-semibold text-blue-500">Approval Lists</button>
+              <button type="button" class="pb-3 {{ ui.nav_idle }}">History</button>
+            </nav>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="flex items-center rounded-xl border p-1 {{ ui.toggle_wrap }}">
+              <a href="?theme=light&selected={{ selected.id }}" class="rounded-lg px-3 py-1.5 text-sm font-medium transition dashboard-link {% if theme == 'light' %}{{ ui.toggle_active }}{% else %}{{ ui.toggle_idle }}{% endif %}">
+                Default
+              </a>
+              <a href="?theme=dark&selected={{ selected.id }}" class="rounded-lg px-3 py-1.5 text-sm font-medium transition dashboard-link {% if theme == 'dark' %}{{ ui.toggle_active }}{% else %}{{ ui.toggle_idle }}{% endif %}">
+                Dark
+              </a>
+            </div>
+
+            <div class="hidden text-right sm:block">
+              <div class="text-sm font-semibold {{ ui.title }}">Danudath Wesprasith</div>
+              <div class="text-xs {{ ui.muted }}">Approver</div>
+            </div>
+            <div class="grid h-9 w-9 place-items-center rounded-full text-sm font-bold {{ ui.profile }}">DW</div>
+          </div>
+        </header>
+
+        <div class="flex min-h-0 flex-1">
+          <section class="flex min-w-0 flex-1 flex-col p-6">
+            <div class="mb-4 flex items-end justify-between gap-4">
+              <div>
+                <h1 class="text-3xl font-semibold tracking-tight {{ ui.title }}">Approval Lists</h1>
+                <p class="mt-1 text-sm {{ ui.muted }}">3 items</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="text-sm {{ ui.muted }}">Last updated: 7 hour ago</div>
+                <button type="button" class="rounded-lg px-4 py-2 text-sm font-medium shadow {{ ui.top_button }}">
+                  Update Data
+                </button>
+              </div>
+            </div>
+
+            <div class="mb-4 rounded-2xl border p-4 shadow-sm {{ ui.filter_wrap }}">
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="relative min-w-[240px] flex-1">
+                  <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 {{ ui.icon_text }}">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="11" cy="11" r="7"></circle>
+                      <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+                    </svg>
+                  </span>
+                  <input
+                    value=""
+                    placeholder="Search by text"
+                    class="w-full rounded-lg border py-2 pl-10 pr-3 text-sm outline-none ring-0 {{ ui.input }}"
+                    readonly
+                  >
+                </div>
+                <button type="button" class="rounded-lg border px-3 py-2 text-sm {{ ui.filter_chip }}">Overdue</button>
+                <button type="button" class="rounded-lg border px-3 py-2 text-sm {{ ui.filter_chip }}">Urgent</button>
+                <button type="button" class="inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm {{ ui.filter_chip }}">
+                  Purchasing Group
+                  <span class="{{ ui.select_arrow }}">▾</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm {{ ui.filter_chip }}">
+                  Company
+                  <span class="{{ ui.select_arrow }}">▾</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm {{ ui.filter_chip }}">
+                  Date Type
+                  <span class="{{ ui.select_arrow }}">▾</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm {{ ui.date_box }}">
+                  <span>Start</span>
+                  <span class="{{ ui.select_arrow }}">📅</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm {{ ui.date_box }}">
+                  <span>End</span>
+                  <span class="{{ ui.select_arrow }}">📅</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="min-h-0 flex-1 overflow-hidden rounded-2xl border shadow-sm {{ ui.table_wrap }}">
+              <div class="overflow-auto">
+                <table class="min-w-full text-left text-sm">
+                  <thead class="sticky top-0 z-10 text-xs uppercase tracking-wide {{ ui.thead }}">
+                    <tr>
+                      <th class="w-10 px-4 py-3"><input type="checkbox" class="rounded border-slate-300"></th>
+                      <th class="px-4 py-3">Due Date</th>
+                      <th class="px-4 py-3">Tag</th>
+                      <th class="px-4 py-3">Company</th>
+                      <th class="px-4 py-3">Purchasing Group</th>
+                      <th class="px-4 py-3">Payment Description</th>
+                      <th class="px-4 py-3">Approval Status</th>
+                      <th class="px-4 py-3 text-right">Amount</th>
+                      <th class="w-10 px-4 py-3"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for item in approvals %}
+                    <tr class="{% if item.id == selected.id %}{{ ui.row_active }}{% elif forloop.counter0|divisibleby:2 %}{{ ui.row_even }}{% else %}{{ ui.row_odd }}{% endif %}">
+                      <td class="px-4 py-4 align-top">
+                        <input type="checkbox" class="rounded border-slate-300">
+                      </td>
+                      <td class="px-4 py-4 align-top">
+                        <div class="flex items-center gap-2">
+                          <span class="rounded-full px-2 py-1 text-[11px] font-semibold {{ item.due_class }}">
+                            {{ item.due_date }}
+                          </span>
+                        </div>
+                      </td>
+                      <td class="px-4 py-4 align-top">
+                        <span class="inline-flex rounded-full bg-orange-50 px-2 py-1 text-[11px] font-medium text-orange-600">
+                          {{ item.tag }}
+                        </span>
+                      </td>
+                      <td class="px-4 py-4 align-top font-medium {{ ui.secondary_text }}">{{ item.company }}</td>
+                      <td class="px-4 py-4 align-top {{ ui.muted }}">{{ item.group }}</td>
+                      <td class="px-4 py-4 align-top {{ ui.secondary_text }}">
+                        <div class="max-w-[320px] leading-5">
+                          <a href="?selected={{ item.id }}&theme={{ theme }}" class="dashboard-link">{{ item.description }}</a>
+                        </div>
+                      </td>
+                      <td class="px-4 py-4 align-top">
+                        <div class="flex flex-wrap items-center gap-2">
+                          {% for status in item.status_items %}
+                          <span class="grid h-8 w-8 place-items-center rounded-full text-[11px] font-semibold text-white {{ status.color_class }}">
+                            {{ status.label }}
+                          </span>
+                          {% endfor %}
+                        </div>
+                      </td>
+                      <td class="px-4 py-4 align-top text-right">
+                        <div class="font-semibold text-blue-500">{{ item.amount }}</div>
+                        {% if item.local_amount %}
+                        <div class="text-xs {{ ui.muted }}">{{ item.local_amount }}</div>
+                        {% endif %}
+                      </td>
+                      <td class="px-4 py-4 align-top {{ ui.icon_text }}">
+                        <a href="?selected={{ item.id }}&theme={{ theme }}" class="dashboard-link">ⓘ</a>
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="flex items-center justify-between border-t px-4 py-3 text-sm {{ ui.muted }} {{ ui.border }}">
+                <div class="flex items-center gap-4">
+                  <span>Items per page 10</span>
+                  <span>1-5 of 5 items</span>
+                </div>
+                <div class="flex items-center gap-4">
+                  <span>Page 1</span>
+                  <span>1 of 1 pages</span>
+                  <div class="flex gap-1">
+                    <button type="button" class="rounded-md border px-2 py-1 {{ ui.footer_button }}">‹</button>
+                    <button type="button" class="rounded-md border px-2 py-1 {{ ui.footer_button }}">›</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="hidden w-[360px] shrink-0 border-l xl:flex xl:flex-col {{ ui.panel }}">
+            <div class="flex items-center justify-between border-b px-6 py-4 {{ ui.border }}">
+              <div class="text-sm font-semibold {{ ui.muted }}">Information</div>
+              <button type="button" class="{{ ui.close_button }}">✕</button>
+            </div>
+
+            <div class="overflow-auto">
+              <div class="px-6 py-5">
+                <h2 class="dashboard-panel-title text-2xl font-semibold leading-8 {{ ui.title }}">
+                  {{ selected.panel_title }}
+                </h2>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  {% for badge in selected.badges %}
+                  <span class="inline-flex rounded-full border px-2 py-1 text-[11px] font-semibold {{ badge.tone_class }}">
+                    {{ badge.label }}
+                  </span>
+                  {% endfor %}
+                </div>
+
+                <div class="mt-5 grid grid-cols-2 gap-3">
+                  <button type="button" class="rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white shadow hover:bg-red-700">
+                    Reject
+                  </button>
+                  <button type="button" class="rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow hover:bg-emerald-700">
+                    Approve
+                  </button>
+                </div>
+              </div>
+
+              <div class="border-b px-6 {{ ui.border }}">
+                <div class="flex gap-6 text-sm">
+                  <button type="button" class="border-b-2 border-blue-600 pb-3 font-semibold text-blue-500">Headers</button>
+                  <button type="button" class="pb-3 {{ ui.tab_idle }}">Details</button>
+                  <button type="button" class="pb-3 {{ ui.tab_idle }}">Attacheds</button>
+                  <button type="button" class="pb-3 {{ ui.tab_idle }}">Approval Status</button>
+                </div>
+              </div>
+
+              <div class="divide-y px-6 {{ ui.divider }}">
+                {% for label, value in selected.details %}
+                <div class="grid grid-cols-[120px_1fr] gap-4 py-3 text-sm">
+                  <div class="font-medium {{ ui.muted }}">{{ label }}</div>
+                  <div class="{{ ui.info_value }}">{{ value }}</div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+{% endblock %}
